@@ -111,7 +111,11 @@ const period = (from: Date, to?: Date) =>
     font-size: 1.125rem;
     font-weight: 700;
   }
-  .cv section { margin-bottom: 0.8rem; break-inside: avoid; }
+  .cv section { margin-bottom: 0.8rem; }
+  /* Solo las viñetas y los títulos se mantienen enteros: si se protege la sección completa,
+     un bloque largo salta de hoja y deja un hueco al final de la anterior. */
+  .cv li { break-inside: avoid; }
+  .cv h2, .cv h3 { break-after: avoid; }
   .cv h3 { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1rem; font-weight: 400; }
   .cv h3 > span:last-child { color: var(--color-muted); }
   .cv ul { list-style: disc; padding-left: 1.25rem; }
