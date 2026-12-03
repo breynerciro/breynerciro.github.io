@@ -2,10 +2,10 @@
 // datos, nube), cada una con sus objetos. Se iluminan las capas que toca lo que se está
 // leyendo (elementos con data-layers) y la cámara se acerca a ellas.
 import {
-  AmbientLight, BoxGeometry, BufferGeometry, Color, CylinderGeometry, DirectionalLight, EdgesGeometry,
+  AmbientLight, BoxGeometry, BufferGeometry, CanvasTexture, Color, CylinderGeometry, DirectionalLight, EdgesGeometry,
   Float32BufferAttribute, Group, IcosahedronGeometry, LineBasicMaterial, LineSegments, Mesh,
-  MeshBasicMaterial, MeshStandardMaterial, PerspectiveCamera, PointLight, Points, PointsMaterial,
-  Scene, SphereGeometry, Vector3, WebGLRenderer, WireframeGeometry, type Material, type Object3D,
+  MeshBasicMaterial, MeshStandardMaterial, PerspectiveCamera, PlaneGeometry, PointLight, Points, PointsMaterial,
+  SRGBColorSpace, Scene, SphereGeometry, Vector3, WebGLRenderer, WireframeGeometry, type Material, type Object3D,
 } from 'three';
 import { LAYERS } from '../utils/layers';
 
@@ -14,6 +14,70 @@ const HALF_H = 4.3; // media altura en pantalla de la pila, en unidades de escal
 const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
 const smooth = (t: number) => { t = Math.min(1, Math.max(0, t)); return t * t * (3 - 2 * t); };
 const rnd = (i: number) => Math.abs(Math.sin(i * 12.9898) * 43758.5453) % 1;
+
+// Texturas dibujadas en un canvas de 256 px: sin imágenes que descargar.
+type Draw = (c: CanvasRenderingContext2D) => void;
+const paint = (draw: Draw, bg: string, fg: string) => {
+  const cv = document.createElement('canvas');
+  cv.width = cv.height = 256;
+  const c = cv.getContext('2d')!;
+  c.fillStyle = bg; c.fillRect(0, 0, 256, 256);
+  c.fillStyle = c.strokeStyle = fg;
+  draw(c);
+  const tex = new CanvasTexture(cv);
+  tex.colorSpace = SRGBColorSpace;
+  tex.anisotropy = 8;
+  return tex;
+};
+// El detalle va dos veces: oscuro sobre el objeto claro (map) y encendido sobre el objeto
+// oscuro (emissiveMap); así se lee en la franja del hero y en los dos temas.
+const skin = (mat: MeshStandardMaterial, draw: Draw) => {
+  mat.map = paint(draw, '#fff', '#8d9995');
+  mat.emissiveMap = paint(draw, '#000', '#fff');
+};
+const DRAW: Record<'grid' | 'ui' | 'api' | 'data' | 'cloud', Draw> = {
+  // Placa de circuito sobre cada losa: retícula, puntos y pistas con sus pads
+  grid: (c) => {
+    c.globalAlpha = 0.28;
+    for (let i = 0; i <= 8; i++) { c.fillRect(i * 32 - (i === 8 ? 1 : 0), 0, 1, 256); c.fillRect(0, i * 32 - (i === 8 ? 1 : 0), 256, 1); }
+    c.globalAlpha = 0.9;
+    c.lineWidth = 3;
+    for (let k = 0; k < 10; k++) {
+      const x = 32 + Math.floor(rnd(k) * 6) * 32, y = 32 + Math.floor(rnd(k + 20) * 6) * 32;
+      const x2 = Math.min(224, x + (1 + Math.floor(rnd(k + 5) * 3)) * 32), y2 = Math.min(224, y + (1 + Math.floor(rnd(k + 11) * 3)) * 32);
+      c.beginPath(); c.moveTo(x, y); c.lineTo(x2, y); c.lineTo(x2, y2); c.stroke();
+      for (const [px, py] of [[x, y], [x2, y2]]) { c.beginPath(); c.arc(px, py, 6, 0, Math.PI * 2); c.fill(); }
+    }
+  },
+  // Ventana: menú lateral, título, renglones de texto y dos tarjetas
+  ui: (c) => {
+    for (let i = 0; i < 5; i++) c.fillRect(16, 52 + i * 34, 50, 12);
+    c.fillRect(88, 52, 110, 16);
+    for (let i = 0; i < 3; i++) c.fillRect(88, 84 + i * 20, 150 - i * 30, 8);
+    c.lineWidth = 5;
+    c.strokeRect(90, 158, 64, 72); c.strokeRect(172, 158, 64, 72);
+  },
+  // Servicio: un puerto y dos luces por cara del prisma, y una banda que lo rodea
+  api: (c) => {
+    c.fillRect(0, 112, 256, 6);
+    for (let f = 0; f < 6; f++) {
+      const x = (f * 256) / 6;
+      c.fillRect(x + 8, 56, 26, 16); c.fillRect(x + 8, 152, 10, 10); c.fillRect(x + 24, 152, 10, 10);
+    }
+  },
+  // Disco: banda superior y ranuras alrededor
+  data: (c) => {
+    c.fillRect(0, 24, 256, 16);
+    for (let i = 0; i < 16; i++) c.fillRect(i * 16 + 4, 76, 8, 120);
+  },
+  // Rack: rejillas de ventilación y dos luces por unidad
+  cloud: (c) => {
+    for (let r = 0; r < 10; r++) {
+      const y = 18 + r * 23;
+      c.fillRect(24, y, 150, 8); c.fillRect(196, y, 10, 8); c.fillRect(216, y, 10, 8);
+    }
+  },
+};
 
 export function start(canvas: HTMLCanvasElement, hero: HTMLElement, labelEls: HTMLElement[]) {
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -41,6 +105,7 @@ export function start(canvas: HTMLCanvasElement, hero: HTMLElement, labelEls: HT
       group, glow: 1,
       slab: new MeshStandardMaterial({ transparent: true, depthWrite: false, roughness: 0.2, metalness: 0.1 }),
       line: new LineBasicMaterial({ transparent: true }),
+      grid: new MeshBasicMaterial({ transparent: true, depthWrite: false }),
       solid: new MeshStandardMaterial({ transparent: true, roughness: 0.45, metalness: 0.15 }),
       lit: new MeshStandardMaterial({ transparent: true, emissiveIntensity: 1.4, roughness: 0.4 }),
       dots: new PointsMaterial({ transparent: true, size: 0.06 }),
@@ -61,12 +126,17 @@ export function start(canvas: HTMLCanvasElement, hero: HTMLElement, labelEls: HT
     return s;
   };
 
-  for (const l of layers) {
+  const gridTex = paint(DRAW.grid, 'transparent', '#fff');
+  layers.forEach((l, i) => {
     const slab = new BoxGeometry(SIZE, 0.06, SIZE);
     put(l, slab, l.slab);
     lines(l, new EdgesGeometry(slab));
-  }
+    l.grid.map = gridTex;
+    // La misma placa girada un cuarto de vuelta por capa, para que no se repita a la vista
+    put(l, new PlaneGeometry(SIZE, SIZE), l.grid, 0, 0.035, 0).rotation.set(-Math.PI / 2, 0, (i * Math.PI) / 2);
+  });
   const [ui, api, ai, data, cloud] = layers;
+  skin(ui.solid, DRAW.ui); skin(api.solid, DRAW.api); skin(data.solid, DRAW.data); skin(cloud.solid, DRAW.cloud);
 
   // Interfaz: ventanas y un celular, con su barra superior encendida
   for (const [w, h, x, z, r] of [[1.5, 0.95, -0.35, -0.55, 0.15], [0.95, 0.62, 0.75, 0.35, -0.35], [0.5, 0.95, -0.95, 0.75, 0.5]]) {
@@ -186,6 +256,8 @@ export function start(canvas: HTMLCanvasElement, hero: HTMLElement, labelEls: HT
       l.slab.color.copy(accent); l.slab.opacity = 0.2 * g;
       l.line.color.copy(accent); l.line.opacity = 0.95 * g;
       l.solid.color.copy(ink); l.solid.opacity = g;
+      l.solid.emissive.copy(accent); l.solid.emissiveIntensity = 1.2 * (1 - ink.r); // solo se enciende sobre objeto oscuro
+      l.grid.color.copy(accent); l.grid.opacity = 0.6 * g;
       l.lit.color.copy(accent); l.lit.emissive.copy(accent); l.lit.opacity = g;
       l.dots.color.copy(accent); l.dots.opacity = g;
       l.spin.forEach((o, n) => { o.rotation.y = time * (n ? -0.5 : 0.35); });
