@@ -21,15 +21,15 @@ export function skillGroups(locale: Locale) {
 
 export const degrees = {
   es: [
-    ['Ingeniería de Sistemas y Computación', 'Universidad Nacional de Colombia', '2018 – 2026'],
+    ['Ingeniería de Sistemas y Computación', 'Universidad Nacional de Colombia', '2026'],
     ['Técnico Laboral en Sistemas Informáticos', 'POLINTEC', '2016'],
   ],
   en: [
-    ['B.Eng. in Systems and Computing Engineering', 'Universidad Nacional de Colombia', '2018 – 2026'],
+    ['B.Eng. in Systems and Computing Engineering', 'Universidad Nacional de Colombia', '2026'],
     ['Technical Diploma in Computer Systems', 'POLINTEC', '2016'],
   ],
   pt: [
-    ['Engenharia de Sistemas e Computação', 'Universidad Nacional de Colombia', '2018 – 2026'],
+    ['Engenharia de Sistemas e Computação', 'Universidad Nacional de Colombia', '2026'],
     ['Técnico em Sistemas de Informática', 'POLINTEC', '2016'],
   ],
 } satisfies Record<Locale, string[][]>;
