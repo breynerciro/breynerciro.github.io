@@ -3,7 +3,7 @@
 // estándar y texto real para que los ATS la lean; se descarga como PDF desde el navegador.
 import type { Locale } from '../i18n/locales';
 import { t, localizedHref } from '../i18n/utils';
-import { getLocalized, formatDate } from '../utils/content';
+import { getLocalized } from '../utils/content';
 import { skillGroups, degrees } from '../utils/profile';
 import BaseLayout from './BaseLayout.astro';
 
@@ -18,8 +18,9 @@ const byDate = <T,>(get: (x: T) => Date) => (a: T, b: T) => get(b).valueOf() - g
 const experiences = (await getLocalized('experience', locale)).sort(byDate((e) => e.data.startDate));
 const projects = await getLocalized('projects', locale);
 const certs = (await getLocalized('certifications', locale)).sort(byDate((c) => c.data.issuedDate));
-const period = (from: Date, to?: Date) =>
-  `${formatDate(from, locale)} – ${to ? formatDate(to, locale) : translate('experience.present')}`;
+// MM/AAAA: el formato de fecha que los ATS leen sin ambigüedad en los tres idiomas
+const month = (d: Date) => `${String(d.getUTCMonth() + 1).padStart(2, '0')}/${d.getUTCFullYear()}`;
+const period = (from: Date, to?: Date) => `${month(from)} – ${to ? month(to) : translate('experience.present')}`;
 ---
 
 <BaseLayout
@@ -37,7 +38,7 @@ const period = (from: Date, to?: Date) =>
     <article class="cv">
       <header>
         <h1>Breyner Ismael Ciro Otero</h1>
-        <p class="cv-role">{translate('hero.role')}</p>
+        <p class="cv-role">{translate('cv.role')}</p>
         <p>Bogotá, Colombia<span id="cv-phone"></span> | breynerismael@gmail.com</p>
         <p>
           linkedin.com/in/breyner-ciro-38011330b | github.com/breynerciro |{' '}
@@ -46,7 +47,7 @@ const period = (from: Date, to?: Date) =>
       </header>
 
       <h2>{translate('cv.profile')}</h2>
-      <p>{translate('about.p1')} {translate('about.p2')}</p>
+      <p>{translate('cv.summary')}</p>
 
       <h2>{translate('skills.title')}</h2>
       <ul>
@@ -83,7 +84,7 @@ const period = (from: Date, to?: Date) =>
 
       <h2>{translate('education.certs')}</h2>
       <ul>
-        {certs.map((c) => <li><strong>{c.data.title}:</strong> {c.data.issuer} ({formatDate(c.data.issuedDate, locale)}).</li>)}
+        {certs.map((c) => <li><strong>{c.data.title}:</strong> {c.data.issuer} ({month(c.data.issuedDate)}). {c.data.description}</li>)}
       </ul>
     </article>
   </div>

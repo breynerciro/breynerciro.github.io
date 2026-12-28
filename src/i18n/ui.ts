@@ -22,6 +22,8 @@ export const ui = {
     'cv.download': "Descargar hoja de vida",
 
     'cv.title': 'Hoja de vida',
+    'cv.role': 'Ingeniero de Software Full Stack | TypeScript, Vue, React, Node.js, GCP, IA aplicada',
+    'cv.summary': 'Ingeniero de Sistemas y Computación de la Universidad Nacional de Colombia, con Diplomado en Arquitectura y Calidad de Software (192 horas) y experiencia en desarrollo full stack desde 2022. Construyo producto SaaS de punta a punta: frontend en Vue y React con TypeScript, backend en Node.js y Python, y datos en PostgreSQL, Firestore y BigQuery. En Kila desarrollo agentes de IA (Claude, Gemini, MCP) sobre datos reales de comercio exterior. Por mi cuenta creé BreVenta, un punto de venta con facturación electrónica, y Denty, una plataforma para consultorios odontológicos en producción.',
     'cv.profile': 'Perfil profesional',
     'cv.pdf': 'Descargar PDF',
     'cv.hint': 'En el cuadro de impresión elige "Guardar como PDF".',
@@ -109,6 +111,8 @@ export const ui = {
     'cv.download': "Download résumé",
 
     'cv.title': 'Résumé',
+    'cv.role': 'Full Stack Software Engineer | TypeScript, Vue, React, Node.js, GCP, Applied AI',
+    'cv.summary': 'Systems and Computing Engineer from Universidad Nacional de Colombia, with a Diploma Program in Software Architecture and Quality (192 hours) and full stack development experience since 2022. I build SaaS products end to end: Vue and React frontends with TypeScript, Node.js and Python backends, and data in PostgreSQL, Firestore and BigQuery. At Kila I develop AI agents (Claude, Gemini, MCP) on real foreign-trade data. On my own I created BreVenta, a point of sale with electronic invoicing, and Denty, a platform for dental practices in production.',
     'cv.profile': 'Professional summary',
     'cv.pdf': 'Download PDF',
     'cv.hint': 'In the print dialog, choose "Save as PDF".',
@@ -196,6 +200,8 @@ export const ui = {
     'cv.download': "Baixar currículo",
 
     'cv.title': 'Currículo',
+    'cv.role': 'Engenheiro de Software Full Stack | TypeScript, Vue, React, Node.js, GCP, IA aplicada',
+    'cv.summary': 'Engenheiro de Sistemas e Computação pela Universidad Nacional de Colombia, com Diplomado em Arquitetura e Qualidade de Software (192 horas) e experiência em desenvolvimento full stack desde 2022. Construo produtos SaaS de ponta a ponta: frontend em Vue e React com TypeScript, backend em Node.js e Python, e dados em PostgreSQL, Firestore e BigQuery. Na Kila desenvolvo agentes de IA (Claude, Gemini, MCP) sobre dados reais de comércio exterior. Por conta própria criei o BreVenta, um ponto de venda com faturamento eletrônico, e o Denty, uma plataforma para consultórios odontológicos em produção.',
     'cv.profile': 'Perfil profissional',
     'cv.pdf': 'Baixar PDF',
     'cv.hint': 'Na janela de impressão, escolha "Salvar como PDF".',

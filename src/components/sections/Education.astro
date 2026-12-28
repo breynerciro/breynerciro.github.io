@@ -21,7 +21,7 @@ const certs = (await getLocalized('certifications', locale)).sort(
   <h3 class="mb-2 text-sm font-semibold text-muted">{translate('education.degree')}</h3>
   <ul class="mb-12 border-t border-line">
     {degrees[locale].map(([title, school, years]) => (
-      <li class="grid gap-x-8 border-b border-line py-4 sm:grid-cols-4 sm:items-baseline">
+      <li class="reveal grid gap-x-8 border-b border-line py-4 sm:grid-cols-4 sm:items-baseline">
         <div class="sm:col-span-3">
           <p class="font-display text-xl font-semibold tracking-tight">{title}</p>
           <p class="text-muted">{school}</p>
@@ -34,7 +34,7 @@ const certs = (await getLocalized('certifications', locale)).sort(
   <h3 class="mb-2 text-sm font-semibold text-muted">{translate('education.certs')}</h3>
   <ul class="border-t border-line">
     {certs.map((cert) => (
-      <li class="grid gap-x-8 border-b border-line py-4 last:border-b-0 sm:grid-cols-4 sm:items-baseline">
+      <li class="reveal grid gap-x-8 border-b border-line py-4 last:border-b-0 sm:grid-cols-4 sm:items-baseline">
         <div class="sm:col-span-3">
           <p class="font-semibold">
             {cert.data.credentialUrl ? (
@@ -44,6 +44,7 @@ const certs = (await getLocalized('certifications', locale)).sort(
             )}
           </p>
           <p class="text-muted">{cert.data.issuer}</p>
+          <p class="mt-1 max-w-[70ch] text-sm text-muted">{cert.data.description}</p>
         </div>
         <p class="text-sm text-muted sm:text-right">{formatDate(cert.data.issuedDate, locale)}</p>
       </li>

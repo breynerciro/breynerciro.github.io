@@ -44,7 +44,7 @@ Trabajo actualmente en **Kila** en una plataforma SaaS de comercio exterior, y c
 ## ✍️ Blog y certificaciones
 
 - 📝 **[Blog](https://breynerciro.github.io/blog/)** — artículos sobre arquitectura de software, microservicios y desarrollo full stack.
-- 📜 **Certificaciones:** AWS Academy Graduate – Cloud Foundations · Ingeniería de Software Basada en la Nube (AWS) · Calidad y Arquitectura de Software · Power BI básico.
+- 📜 **Certificaciones:** Diplomado en Arquitectura y Calidad de Software (192 h, Universidad Nacional de Colombia) · AWS Academy Graduate – Cloud Foundations · Power BI básico.
 
 ## 📊 GitHub Stats
 

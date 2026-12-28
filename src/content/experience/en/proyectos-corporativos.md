@@ -11,7 +11,7 @@ endDate: 2024-12-31
 current: false
 tags: ['Docker', 'CI/CD', 'GitHub Actions', 'PostgreSQL']
 highlights:
-  - 'Scaled the concurrent processing capacity of requests per minute (validated in load and hyper-stress tests) by integrating SPA architectures with relational backends.'
-  - 'Eliminated environment discrepancies between development and production, achieving zero deployment incidents, by creating reproducible configurations with Docker and docker-compose.'
-  - 'Automated continuous integration and delivery workflows by implementing pipelines in GitHub Actions.'
+  - 'Integrated SPAs with relational backends and validated their behavior under concurrency with load and stress tests.'
+  - 'Standardized development and production environments with reproducible Docker and docker-compose configurations.'
+  - 'Automated continuous integration and delivery workflows with GitHub Actions pipelines.'
 ---

@@ -16,7 +16,7 @@ const { data } = project;
 const detailUrl = localizedHref(locale, `/projects/${slugFromId(project.id)}/`);
 ---
 
-<article data-layers={layersOf(data.stack)} class="group relative border-b border-line py-8 last:border-b-0 last:pb-0">
+<article data-layers={layersOf(data.stack)} class="reveal group relative border-b border-line py-8 last:border-b-0 last:pb-0">
   <p class="mb-1 text-sm text-muted">{data.pubDate.getUTCFullYear()}</p>
   <h3 class="font-display text-2xl font-semibold tracking-tight sm:text-3xl">
     <a href={detailUrl} class="decoration-mark decoration-[3px] underline-offset-4 after:absolute after:inset-0 group-hover:underline">

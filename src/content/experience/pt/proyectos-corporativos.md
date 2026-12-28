@@ -11,7 +11,7 @@ endDate: 2024-12-31
 current: false
 tags: ['Docker', 'CI/CD', 'GitHub Actions', 'PostgreSQL']
 highlights:
-  - 'Escalei a capacidade de processamento concorrente de solicitações por minuto (validado em testes de carga e hiper-estresse) por meio da integração de arquiteturas SPA com backends relacionais.'
-  - 'Eliminei as discrepâncias de ambiente entre desenvolvimento e produção, alcançando zero incidentes de implantação, criando configurações reprodutíveis com Docker e docker-compose.'
-  - 'Automatizei os fluxos de trabalho de integração e entrega contínua implementando pipelines no GitHub Actions.'
+  - 'Integrei SPAs com backends relacionais e validei seu comportamento sob concorrência com testes de carga e estresse.'
+  - 'Padronizei os ambientes de desenvolvimento e produção com configurações reprodutíveis em Docker e docker-compose.'
+  - 'Automatizei os fluxos de integração e entrega contínua com pipelines no GitHub Actions.'
 ---
