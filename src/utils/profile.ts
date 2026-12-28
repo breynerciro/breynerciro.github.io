@@ -10,12 +10,12 @@ export function skillGroups(locale: Locale) {
 
   // Una tecnología por elemento y siglas con su nombre completo: así las encuentran los ATS.
   return [
-    { titleKey: 'skills.frontend', layer: 'ui', skills: ['Vue 3', 'Pinia', 'React', 'React Native', 'Expo', 'TypeScript', 'JavaScript', 'HTML', 'CSS', 'Tailwind CSS', 'Vite', 'PWA', 'Astro'] },
-    { titleKey: 'skills.backend', layer: 'api', skills: ['Node.js', 'Express', 'Python', 'FastAPI', 'Django', 'REST API', l10n.micro, 'Webhooks', 'Server-Sent Events (SSE)', 'Socket.IO', 'BullMQ', 'Supabase Edge Functions (Deno)'] },
-    { titleKey: 'skills.ai', layer: 'ai', skills: l10n.ai },
-    { titleKey: 'skills.databases', layer: 'data', skills: ['SQL', 'PostgreSQL (Row-Level Security)', 'Supabase', 'Firestore', 'BigQuery', 'MySQL', 'MongoDB', 'Redis'] },
-    { titleKey: 'skills.devops', layer: 'cloud', skills: ['Google Cloud Platform (GCP)', 'Cloud Run', 'Firebase', 'Amazon Web Services (AWS)', 'Cloudflare Workers', 'Docker', 'Docker Compose', 'CI/CD', 'GitHub Actions', 'Nginx', 'Caddy', 'OpenTelemetry', 'Prometheus', 'Sentry'] },
-    { titleKey: 'skills.methods', skills: [...l10n.arch, 'Vitest', 'Playwright', 'Cypress', 'k6', 'JMeter', 'Git', 'GitFlow', 'Scrum', 'Code reviews'] },
+    { titleKey: 'skills.frontend', layer: 'ui', skills: ['Vue 3', 'Pinia', 'React', 'React Native', 'Expo', 'TypeScript', 'JavaScript', 'HTML', 'CSS', 'Tailwind CSS', 'Vite', 'PWA', 'Astro', 'Svelte'] },
+    { titleKey: 'skills.backend', layer: 'api', skills: ['Node.js', 'Express', 'Python', 'FastAPI', 'Django', 'Go', 'REST API', 'OpenAPI', l10n.micro, 'Webhooks', 'Server-Sent Events (SSE)', 'Socket.IO', 'BullMQ', 'Supabase Edge Functions (Deno)'] },
+    { titleKey: 'skills.ai', layer: 'ai', skills: [...l10n.ai, 'Ollama', 'Whisper'] },
+    { titleKey: 'skills.databases', layer: 'data', skills: ['SQL', 'PostgreSQL (Row-Level Security)', 'Supabase', 'Firestore', 'BigQuery', 'MySQL', 'SQLite', 'MongoDB', 'Redis'] },
+    { titleKey: 'skills.devops', layer: 'cloud', skills: ['Google Cloud Platform (GCP)', 'Cloud Run', 'Cloud Tasks', 'Firebase', 'Amazon Web Services (AWS)', 'Cloudflare Workers', 'Docker', 'Docker Compose', 'CI/CD', 'GitHub Actions', 'Linux', 'Nginx', 'Caddy', 'Cloudflare Tunnel', 'Tailscale', 'restic', 'OpenTelemetry', 'Prometheus', 'Grafana', 'Loki', 'Sentry'] },
+    { titleKey: 'skills.methods', skills: [...l10n.arch, 'Vitest', 'Jest', 'pytest', 'Playwright', 'Cypress', 'k6', 'JMeter', 'Git', 'GitFlow', 'Scrum', 'Code reviews'] },
     { titleKey: 'skills.languages', skills: l10n.langs },
   ];
 }

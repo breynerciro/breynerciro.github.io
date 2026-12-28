@@ -7,7 +7,6 @@ pubDate: 2026-06-01
 stack: ['React Native', 'TypeScript', 'Expo', 'Expo Router', 'AsyncStorage', 'Reanimated']
 featured: true
 tags: ['Mobile', 'React Native', 'Health']
-repoUrl: 'https://github.com/breynerciro/hemodent/tree/dev'
 ---
 
 ## Problem

@@ -27,6 +27,7 @@ Trabajo actualmente en **Kila** en una plataforma SaaS de comercio exterior, y c
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white)
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white)
 ![Firebase](https://img.shields.io/badge/Firebase-FFCA28?style=flat-square&logo=firebase&logoColor=black)
+![Go](https://img.shields.io/badge/Go-00ADD8?style=flat-square&logo=go&logoColor=white)
 ![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
 ![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white)
 ![AWS](https://img.shields.io/badge/AWS-232F3E?style=flat-square&logo=amazonaws&logoColor=white)
@@ -36,8 +37,10 @@ Trabajo actualmente en **Kila** en una plataforma SaaS de comercio exterior, y c
 | Proyecto | Descripción | Stack |
 | :------- | :---------- | :---- |
 | **BreVenta** (privado) | SaaS de punto de venta multiempresa con facturación electrónica DIAN. Producto propio, en beta. | Vue 3, Node.js, FastAPI, PostgreSQL |
-| **Denty** (privado) | PWA de gestión para consultorios odontológicos con asistente de WhatsApp. Producto propio, en producción. | Vue 3, Supabase, Cloudflare Workers |
-| [**HEMODENT**](https://github.com/breynerciro/hemodent) | App móvil educativa en salud para pacientes con hemofilia: contenido por edad, emergencias dentales y uso sin conexión (proyecto de tesis). | React Native, TypeScript, Expo |
+| **Denty** (privado) | PWA de gestión para consultorios odontológicos: historia clínica, agenda y lectura de WhatsApp con IA. Producto propio, en producción. | Vue 3, Supabase, Cloudflare Workers |
+| **telar** (privado) | CLI que lleva un ticket hasta el pull request con varios agentes de IA y aprobación humana. | TypeScript, Node.js, MCP |
+| **PaloCloud** (privado) | Nube personal de fotos y archivos con passkeys y reconocimiento facial local. | Go, SQLite, Python, Docker |
+| **HEMODENT** (privado) | App móvil educativa en salud para pacientes con hemofilia: contenido por edad, emergencias dentales y uso sin conexión (proyecto de tesis). | React Native, TypeScript, Expo |
 | [**WORKIO**](https://github.com/breynerciro/FRONTEND-WORKIO) · [demo](https://workio-un.netlify.app) | Sistema full stack de reservas de espacios de coworking en Bogotá, con API REST autenticada. | React, Node.js, PostgreSQL |
 | [**OSP**](https://github.com/dafmontenegro/overwatch-sentinel-platform) | Vigilancia con visión artificial en el edge (TensorFlow Lite en Raspberry Pi) y microservicios dockerizados. Proyecto en equipo de 6. | Python, React, Docker |
 
