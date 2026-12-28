@@ -2,7 +2,7 @@
 locale: en
 key: denty
 title: 'Denty — Dental Practice Management'
-description: 'PWA for practices with one or two locations: clinical records with odontogram, scheduling, signed consent forms and AI that reads the practice WhatsApp and suggests schedule changes for a person to approve. My own product, in production.'
+description: 'PWA for dental practices with one or more locations: clinical records with odontogram, scheduling by location, signed consent forms and AI that reads the practice WhatsApp and suggests schedule changes for a person to approve. My own product, in production.'
 pubDate: 2026-12-26
 stack: ['Vue 3', 'TypeScript', 'Tailwind CSS', 'Supabase', 'PostgreSQL', 'Deno Edge Functions', 'Cloudflare Workers', 'Gemini', 'Evolution API (WhatsApp)', 'pdf-lib']
 featured: true

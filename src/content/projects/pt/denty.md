@@ -2,7 +2,7 @@
 locale: pt
 key: denty
 title: 'Denty — Gestão de Consultórios Odontológicos'
-description: 'PWA para consultórios de uma ou duas unidades: prontuário com odontograma, agenda, termos de consentimento assinados e leitura do WhatsApp do consultório com IA, que sugere mudanças de agenda para uma pessoa aprovar. Produto próprio, em produção.'
+description: 'PWA para consultórios odontológicos com uma ou mais unidades: prontuário com odontograma, agenda por unidade, termos de consentimento assinados e leitura do WhatsApp do consultório com IA, que sugere mudanças de agenda para uma pessoa aprovar. Produto próprio, em produção.'
 pubDate: 2026-12-26
 stack: ['Vue 3', 'TypeScript', 'Tailwind CSS', 'Supabase', 'PostgreSQL', 'Deno Edge Functions', 'Cloudflare Workers', 'Gemini', 'Evolution API (WhatsApp)', 'pdf-lib']
 featured: true
