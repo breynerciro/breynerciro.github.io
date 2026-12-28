@@ -12,22 +12,22 @@ const translate = t(locale);
 const now = {
   es: [
     ['Kila', 'Plataforma SaaS de comercio exterior: agentes de IA, frontend y datos.', 'Trabajo actual'],
-    ['BreVenta', 'Punto de venta y facturación electrónica DIAN para varias empresas.', 'Producto propio'],
     ['Denty', 'Gestión de consultorios odontológicos: historia clínica, agenda y WhatsApp con IA.', 'En producción'],
+    ['PaloBox', 'Streaming de música en servidor propio: escucha compartida y uso sin conexión.', 'En uso'],
   ],
   en: [
     ['Kila', 'Foreign-trade SaaS platform: AI agents, frontend and data.', 'Current job'],
-    ['BreVenta', 'Point of sale and electronic invoicing for multiple companies.', 'Own product'],
     ['Denty', 'Dental practice management: clinical records, scheduling and WhatsApp with AI.', 'In production'],
+    ['PaloBox', 'Self-hosted music streaming: shared listening and offline use.', 'In use'],
   ],
   pt: [
     ['Kila', 'Plataforma SaaS de comércio exterior: agentes de IA, frontend e dados.', 'Trabalho atual'],
-    ['BreVenta', 'Ponto de venda e faturamento eletrônico para várias empresas.', 'Produto próprio'],
     ['Denty', 'Gestão de consultórios odontológicos: prontuário, agenda e WhatsApp com IA.', 'Em produção'],
+    ['PaloBox', 'Streaming de música em servidor próprio: escuta compartilhada e uso offline.', 'Em uso'],
   ],
 }[locale];
 const sceneLabels = { es: 'Interfaz,API,IA,Datos,Nube', en: 'Interface,API,AI,Data,Cloud', pt: 'Interface,API,IA,Dados,Nuvem' }[locale];
-const hrefs = ['/#experience', '/projects/breventa/', '/projects/denty/'].map((h) => localizedHref(locale, h));
+const hrefs = ['/#experience', '/projects/denty/', '/projects/palobox/'].map((h) => localizedHref(locale, h));
 ---
 
 <!-- Escena 3D fija detrás de la página: las capas de un producto, de la interfaz a la nube.

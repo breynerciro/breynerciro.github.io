@@ -36,8 +36,8 @@ Trabajo actualmente en **Kila** en una plataforma SaaS de comercio exterior, y c
 
 | Proyecto | Descripción | Stack |
 | :------- | :---------- | :---- |
-| **BreVenta** (privado) | SaaS de punto de venta multiempresa con facturación electrónica DIAN. Producto propio, en beta. | Vue 3, Node.js, FastAPI, PostgreSQL |
 | **Denty** (privado) | PWA de gestión para consultorios odontológicos: historia clínica, agenda y lectura de WhatsApp con IA. Producto propio, en producción. | Vue 3, Supabase, Cloudflare Workers |
+| [**PaloBox**](https://github.com/breynerciro/palobox) | Streaming de música en servidor propio: escucha compartida, control entre dispositivos y uso sin conexión. En uso. | Go, SQLite, PWA, Docker |
 | **telar** (privado) | CLI que lleva un ticket hasta el pull request con varios agentes de IA y aprobación humana. | TypeScript, Node.js, MCP |
 | **PaloCloud** (privado) | Nube personal de fotos y archivos con passkeys y reconocimiento facial local. | Go, SQLite, Python, Docker |
 | **HEMODENT** (privado) | App móvil educativa en salud para pacientes con hemofilia: contenido por edad, emergencias dentales y uso sin conexión (proyecto de tesis). | React Native, TypeScript, Expo |
